@@ -20,6 +20,7 @@ jobs:
         uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: false
 
   semgrep-sast-scan:
     name: 2. SAST Code Scanning (Semgrep)
@@ -46,3 +47,4 @@ jobs:
           scan-ref: '.'
           severity: 'HIGH,CRITICAL'
           exit-code: '1'
+          trivy-config: trivy.yaml
