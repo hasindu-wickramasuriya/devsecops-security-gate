@@ -1,11 +1,10 @@
 const express = require('express');
 const app = express();
 
-// Real-pattern Hardcoded AWS Access Key to trigger Gitleaks block
-const AWS_SECRET_KEY = "AKIAIOSFODNN7EXAMPLE1234567890ABCDEF";
-
-app.get('/', (req, res) => {
-  res.send('DevSecOps Security Gate Active!');
+// Dangerous eval call to force Semgrep SAST trigger
+app.get('/danger', (req, res) => {
+  const userInput = req.query.code;
+  eval(userInput); // SAST scanner will definitely detect this critical flaw
 });
 
 app.listen(3000);
